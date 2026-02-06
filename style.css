@@ -1,0 +1,228 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --bg-deep: #0f172a;        /* Midnight Navy */
+    --bg-card: #1e293b;        /* Slate Gray */
+    --accent: #38bdf8;         /* Electric Blue */
+    --text-primary: #f1f5f9;   /* Off White */
+    --text-secondary: #94a3b8; /* Muted Slate */
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVIGATION
+   ========================================================================== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.nav-links li a:hover {
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #f1f5f9, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+}
+
+/* ==========================================================================
+   4. DYNAMIC CAROUSEL (JS DRIVEN)
+   ========================================================================== */
+.section {
+    padding: 100px 10%;
+    min-height: 85vh;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.dark-alt {
+    background-color: #0b1120;
+}
+
+.carousel {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: scrollAnimation 25s linear infinite;
+}
+
+.track img {
+    width: 280px;
+    height: 200px;
+    object-fit: cover;
+    margin: 0 15px;
+    border-radius: 12px;
+    filter: brightness(0.7) grayscale(30%);
+    transition: var(--transition);
+}
+
+.track:hover {
+    animation-play-state: paused;
+}
+
+.track img:hover {
+    filter: brightness(1.1) grayscale(0%);
+    transform: scale(1.05);
+}
+
+@keyframes scrollAnimation {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Works best with duplicated images in HTML */
+}
+
+/* ==========================================================================
+   5. INTERACTIVE PILLS & DETAILS
+   ========================================================================== */
+.pill-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: transparent;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--text-secondary);
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.pill.active {
+    background: var(--accent);
+    color: var(--bg-deep);
+    border-color: var(--accent);
+}
+
+.details {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    display: none; /* Controlled by JS */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-top: 2px solid var(--accent);
+    animation: fadeInSlide 0.6s ease forwards;
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   6. CONTACT BOX
+   ========================================================================== */
+.contact-box {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    padding: 50px;
+    border-radius: 24px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-box a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   7. RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 3rem; }
+    .nav-links { display: none; } /* Use a hamburger menu for true production */
+    .section { padding: 60px 5%; }
+}
